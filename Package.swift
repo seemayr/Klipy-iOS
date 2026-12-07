@@ -25,6 +25,9 @@ let package = Package(
             dependencies: [
                 "SDWebImageSwiftUI"
             ]),
+        .testTarget(
+            name: "KlipyTests",
+            dependencies: ["Klipy"]),
 
     ]
 )

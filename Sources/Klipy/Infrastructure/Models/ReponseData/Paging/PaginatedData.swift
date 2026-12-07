@@ -29,6 +29,24 @@ struct PaginatedData<T: Codable & Sendable>: Codable, Sendable {
     case hasNext = "has_next"
     case gridMeta = "meta"
   }
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    // Decoded per item: one malformed item must not hide the rest of the page.
+    data = try container.decode([LossyItem<T>].self, forKey: .data).compactMap(\.item)
+    currentPage = try container.decode(Int.self, forKey: .currentPage)
+    perPage = try container.decode(Int.self, forKey: .perPage)
+    hasNext = try container.decode(Bool.self, forKey: .hasNext)
+    gridMeta = try container.decode(GridMeta.self, forKey: .gridMeta)
+  }
+}
+
+private struct LossyItem<T: Decodable>: Decodable {
+  let item: T?
+
+  init(from decoder: Decoder) throws {
+    item = try? T(from: decoder)
+  }
 }
 
 public struct GridMeta: Codable, Sendable {

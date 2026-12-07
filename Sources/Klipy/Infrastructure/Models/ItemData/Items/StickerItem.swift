@@ -89,18 +89,17 @@ extension StickerItem {
 }
 
 extension StickerItem {
-  func toDomain() -> MediaDomainModel {
-    if let content = content {
-      return try! makeContentBasedModel(content: content)
+  /// Returns nil for an item that lacks required fields, so one broken item cannot take down the page.
+  func toDomain() -> MediaDomainModel? {
+    if let content {
+      return makeContentBasedModel(content: content)
     }
 
-    return try! makeFileBasedModel()
+    return makeFileBasedModel()
   }
   
-  private func makeContentBasedModel(content: String) throws -> MediaDomainModel {
-    guard let width = width, let height = height else {
-      throw fatalError()
-    }
+  private func makeContentBasedModel(content: String) -> MediaDomainModel? {
+    guard let width, let height else { return nil }
     
     return MediaDomainModel(
       id: 0,
@@ -117,13 +116,8 @@ extension StickerItem {
     )
   }
   
-  private func makeFileBasedModel() throws -> MediaDomainModel {
-    guard let id = id,
-          let title = title,
-          let slug = slug,
-          let file = file else {
-      throw fatalError()
-    }
+  private func makeFileBasedModel() -> MediaDomainModel? {
+    guard let id, let title, let slug, let file else { return nil }
     
     return MediaDomainModel(
       id: id,

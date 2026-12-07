@@ -18,7 +18,7 @@ public enum MediaService {
     case .gif(let service):
       let response = try await service.fetchTrending(page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -27,7 +27,7 @@ public enum MediaService {
     case .clip(let service):
       let response = try await service.fetchTrending(page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -36,7 +36,7 @@ public enum MediaService {
     case .sticker(let service):
       let response = try await service.fetchTrending(page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -52,7 +52,7 @@ public enum MediaService {
     case .gif(let service):
       let response = try await service.fetchRecentItems(page: page, perPage: perPage)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -61,7 +61,7 @@ public enum MediaService {
     case .clip(let service):
       let response = try await service.fetchRecentItems(page: page, perPage: perPage)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -70,7 +70,7 @@ public enum MediaService {
     case .sticker(let service):
       let response = try await service.fetchRecentItems(page: page, perPage: perPage)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -86,7 +86,7 @@ public enum MediaService {
     case .gif(let service):
       let response = try await service.searchGifs(query: query, page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -95,7 +95,7 @@ public enum MediaService {
     case .clip(let service):
       let response = try await service.searchClips(query: query, page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,
@@ -104,7 +104,7 @@ public enum MediaService {
     case .sticker(let service):
       let response = try await service.searchStickers(query: query, page: page, perPage: perPage, locale: locale)
       return PaginatedDomain(
-        items: response.data.data.map { $0.toDomain() },
+        items: response.data.data.compactMap { $0.toDomain() },
         currentPage: response.data.currentPage,
         perPage: response.data.perPage,
         hasNext: response.data.hasNext,

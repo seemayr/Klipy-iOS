@@ -94,3 +94,14 @@ public enum GifAPI: APIEndpoint {
         }
     }
 }
+
+/// A share that came out of a search. KLIPY wants the search term with it; `GifAPI.share` covers trending.
+struct GifSearchShare: APIEndpoint {
+  let slug: String
+  let customerId: String
+  let searchTerm: String
+
+  var path: String { "gifs/share/\(slug)" }
+  var method: HTTPMethod { .post }
+  var parameters: [String: Any]? { ["customer_id": customerId, "q": searchTerm] }
+}

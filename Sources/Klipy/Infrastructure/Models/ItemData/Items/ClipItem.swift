@@ -123,18 +123,17 @@ struct ClipMeta: Codable {
 }
 
 extension ClipItem {
-  func toDomain() -> MediaDomainModel {
-    if let content = content {
-      return try! makeContentBasedModel(content: content)
+  /// Returns nil for an item that lacks required fields, so one broken item cannot take down the page.
+  func toDomain() -> MediaDomainModel? {
+    if let content {
+      return makeContentBasedModel(content: content)
     }
 
-    return try! makeFileBasedModel()
+    return makeFileBasedModel()
   }
   
-  private func makeContentBasedModel(content: String) throws -> MediaDomainModel {
-    guard let width = width, let height = height else {
-      throw fatalError()
-    }
+  private func makeContentBasedModel(content: String) -> MediaDomainModel? {
+    guard let width, let height else { return nil }
     
     return MediaDomainModel(
       id: 0,
@@ -151,13 +150,8 @@ extension ClipItem {
     )
   }
   
-  private func makeFileBasedModel() throws -> MediaDomainModel {
-    guard let id = id,
-          let title = title,
-          let slug = slug,
-          let file = file else {
-      throw fatalError()
-    }
+  private func makeFileBasedModel() -> MediaDomainModel? {
+    guard let id, let title, let slug, let file, let fileMeta else { return nil }
     
     return MediaDomainModel(
       id: id,
@@ -173,18 +167,18 @@ extension ClipItem {
       singleFile: MediaFile(
         mp4: MediaFileVariant(
           url: file.mp4,
-          width: fileMeta!.mp4.width,
-          height: fileMeta!.mp4.height
+          width: fileMeta.mp4.width,
+          height: fileMeta.mp4.height
         ),
         gif: MediaFileVariant(
           url: file.gif,
-          width: fileMeta!.gif.width,
-          height: fileMeta!.gif.height
+          width: fileMeta.gif.width,
+          height: fileMeta.gif.height
         ),
         webp: MediaFileVariant(
           url: file.webp,
-          width: fileMeta!.webp.width,
-          height: fileMeta!.webp.height
+          width: fileMeta.webp.width,
+          height: fileMeta.webp.height
         )
       )
     )

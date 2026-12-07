@@ -69,6 +69,19 @@ public struct GifServiceUseCase {
     )
   }
   
+  /// Tracks a share together with the search that led to it; an empty term counts as trending.
+  public func trackShare(
+    slug: String,
+    searchTerm: String
+  ) async throws -> FireAndForgetResponse {
+    guard !searchTerm.isEmpty else { return try await trackShare(slug: slug) }
+
+    return try await client.request(
+      GifSearchShare(slug: slug, customerId: customerId, searchTerm: searchTerm),
+      baseURL: baseURL
+    )
+  }
+  
   func reportGif(
     slug: String,
     reason: String

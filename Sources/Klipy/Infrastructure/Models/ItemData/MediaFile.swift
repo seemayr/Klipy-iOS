@@ -166,26 +166,26 @@ extension Array where Array.Element == MediaDomainModel {
     var allRows: [MediaDomainModelRow] = []
     var currRow: [MediaDomainModel] = []
     
-    var currRowHeight: CGFloat = withHeight
     var currRowWidth: CGFloat = 0
     
     for item in self {
       let currSizing = item.previewSizingFor(height: withHeight)
-      guard currSizing != .zero else {
-        print("👀 SKIPPING SIZE ZERO")
-        continue
-      }
+      guard currSizing != .zero else { continue }
       
       if !currRow.isEmpty, currRowWidth + currSizing.width > maxWidth {
         allRows.append(MediaDomainModelRow(row: currRow, rowHeight: withHeight, rowWidth: currRowWidth))
         currRow = []
         currRowWidth = 0
-        currRowHeight = withHeight
       }
       
       currRowWidth += currSizing.width
-      currRowHeight = Swift.max(currRowHeight, currSizing.height)
       currRow.append(item)
+    }
+    
+    // The last row is usually not full. Its width counts as the full width, so it keeps the
+    // base height instead of being scaled up to fill the row.
+    if !currRow.isEmpty {
+      allRows.append(MediaDomainModelRow(row: currRow, rowHeight: withHeight, rowWidth: Swift.max(currRowWidth, maxWidth)))
     }
     
     return allRows
