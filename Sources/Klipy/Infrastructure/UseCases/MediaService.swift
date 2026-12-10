@@ -115,19 +115,21 @@ public enum MediaService {
     }
   }
   
-  public func categories() async throws -> Categories {
+  /// - Parameter locale: `xx_YY` (e.g. `de_AT`); KLIPY falls back to `en_US` for locales it lacks.
+  public func categories(locale: String) async throws -> Categories {
     switch self {
     case .gif(let service):
-      return try await service.fetchCategories()
+      return try await service.fetchCategories(locale: locale)
     case .clip(let service):
-      return try await service.fetchCategories()
+      return try await service.fetchCategories(locale: locale)
     case .sticker(let service):
-      return try await service.fetchCategories()
+      return try await service.fetchCategories(locale: locale)
     case .none:
-      return .init(result: false, data: [])
+      return .init(categories: [])
     }
   }
   
+
   public func trackView(slug: String) async throws -> FireAndForgetResponse {
     switch self {
     case .gif(let service): return try await service.trackView(slug: slug)

@@ -45,8 +45,8 @@ public struct ClipsServiceUseCase {
     )
   }
   
-  func fetchCategories() async throws -> Categories {
-    try await client.request(ClipsAPI.categories, baseURL: baseURL)
+  func fetchCategories(locale: String) async throws -> Categories {
+    try await client.request(ClipsAPI.categories(locale: locale), baseURL: baseURL)
   }
   
   func fetchRecentItems(page: Int, perPage: Int = 24) async throws -> AnyResponse<ClipItem> {

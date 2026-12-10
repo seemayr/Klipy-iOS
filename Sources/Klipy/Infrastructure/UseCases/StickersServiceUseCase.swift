@@ -45,9 +45,9 @@ public struct StickersServiceUseCase {
     )
   }
   
-  func fetchCategories() async throws -> Categories {
+  func fetchCategories(locale: String) async throws -> Categories {
     try await client.request(
-      StickersAPI.categories,
+      StickersAPI.categories(locale: locale),
       baseURL: baseURL
     )
   }

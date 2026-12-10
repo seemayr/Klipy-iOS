@@ -34,9 +34,9 @@ public struct GifServiceUseCase {
     )
   }
   
-  func fetchCategories() async throws -> Categories {
+  func fetchCategories(locale: String) async throws -> Categories {
     try await client.request(
-      GifAPI.categories,
+      GifAPI.categories(locale: locale),
       baseURL: baseURL
     )
   }

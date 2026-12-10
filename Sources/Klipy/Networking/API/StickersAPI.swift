@@ -3,7 +3,7 @@ import Foundation
 public enum StickersAPI: APIEndpoint {
     case trending(page: Int, perPage: Int, customerId: String, locale: String)
     case search(query: String, page: Int, perPage: Int, customerId: String, locale: String)
-    case categories
+    case categories(locale: String)
     case recent(customerId: String, page: Int, perPage: Int)
     case hideFromRecent(customerId: String, slug: String)
     case view(slug: String, customerId: String)
@@ -61,8 +61,8 @@ public enum StickersAPI: APIEndpoint {
                 "locale": locale
             ]
             
-        case .categories:
-            return nil
+        case .categories(let locale):
+            return ["locale": locale]
             
         case .recent(_, let page, let perPage):
             return [
